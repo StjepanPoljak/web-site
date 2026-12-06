@@ -4,12 +4,10 @@ date = 2026-12-06T12:00:00+01:00
 series = ["Hearth"]
 series_order = 14
 tags = ["KVM", "eBPF", "Virtio", "Tracing", "Linux Kernel", "Rust"]
-featureimage = "images/hearth-virtio-bpf.drawio.svg"
+featureimage = "images/hearth-virtio-bpf.png"
 +++
 
-<p align="center">
-  <img src="/images/hearth-virtio-bpf.drawio.svg" alt="virtio-bpf">
-</p>
+![Hearth tracing a guest with virtio-bpf](/images/hearth-virtio-bpf.png)
 
 ## Motivation
 
@@ -18,7 +16,7 @@ address into a debug register, and KVM exits to Hearth each time the guest gets
 there. But x86 has only four debug registers, and every hit is a full exit to
 user space, a few microseconds each.
 
-I wanted what we have on the host: write a small eBPF program, attach it to 
+I wanted what we have on the host: write a small eBPF program, attach it to a
 tracepoint and get events out cheaply, only from the outside. I don't want to
 have to modify and tinker with the image and reload the whole guest just so I
 can trace a few functions.
@@ -47,22 +45,9 @@ The guest gets a small driver, once, built into its kernel. After that, every
 new program is compiled on the host and loaded at runtime, with no change to the
 guest:
 
-``` mermaid
-flowchart TB
-    subgraph Host
-        C["exec.bpf.c"] -- "clang -target bpf" --> O["exec.bpf.o"]
-        O --> H["Hearth<br/>virtio-bpf device"]
-        R["ring buffer reader<br/>(thread)"]
-    end
-    subgraph Guest kernel
-        D["virtio-bpf driver"] -- "kern_sys_bpf()" --> V["verifier, JIT"]
-        V --> P["program on<br/>sched_process_exec"]
-        P -- writes --> RB["BPF ring buffer"]
-    end
-    H -- "requests (virtqueue)" --> D
-    D -- replies --> H
-    RB -. "read straight from<br/>guest memory" .-> R
-```
+<p align="center">
+  <img src="/images/hearth-virtio-bpf.drawio.svg" alt="virtio-bpf">
+</p>
 
 The driver does not understand BPF: it runs the `bpf()` commands it is given
 through `kern_sys_bpf()`, which the kernel's own light skeleton loaders use, so
