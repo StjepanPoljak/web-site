@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820px" height="676px" viewBox="0 0 820 676" style="color-scheme: light dark;" font-family="Courier New, monospace">
+<style>
+ .bg{fill:#ffffff} .frame{fill:none;stroke:#000000;stroke-width:1}
+ .col{fill:#f5f5f5;stroke:#666666}
+ .head{fill:#dae8fc;stroke:#6c8ebf}
+ .rb{fill:#b1ddf0;stroke:#10739e}
+ .life{stroke:#666666;stroke-dasharray:2 4}
+ .req{stroke:#000000;stroke-width:1.5}
+ .reply{stroke:#6c8ebf;stroke-width:1.5;stroke-dasharray:6 4}
+ .mem{stroke:#10739e;stroke-width:2;stroke-dasharray:3 3;fill:none}
+ .ink{fill:#000000} .ink2{fill:#36393d} .ink3{fill:#10739e}
+ .replyhead{fill:#6c8ebf} .band{fill:#cce5ff;opacity:.45}
+ @media (prefers-color-scheme: dark){.replyhead{fill:#5c79a3} .bg{fill:#121212} .frame{stroke:#ffffff} .col{fill:#363636;stroke:#a8a8a8} .head{fill:#1d293b;stroke:#5c79a3} .rb{fill:#173d4d;stroke:#54a9ce} .life{stroke:#a8a8a8} .req{stroke:#ffffff} .reply{stroke:#5c79a3} .mem{stroke:#54a9ce} .ink{fill:#ffffff} .ink2{fill:#babdc0} .ink3{fill:#54a9ce} .replyhead{fill:#6c8ebf} .band{fill:#182e44}}
+</style>
+<defs>
+ <marker id="ra" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" class="ink"/></marker>
+ <marker id="ha" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" class="replyhead"/></marker>
+ <marker id="ma" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" class="ink3"/></marker>
+</defs>
+<rect x="0" y="0" width="820" height="676" class="bg"/><rect x="0.5" y="0.5" width="819" height="675" class="frame"/>
+<rect x="70" y="20" width="240" height="54" rx="4" class="head"/>
+<text x="190" y="43" font-size="17" text-anchor="middle" font-weight="bold" class="ink">Hearth</text>
+<text x="190" y="63" font-size="13" text-anchor="middle" font-weight="normal" class="ink2">the host's end</text>
+<line x1="190" y1="74" x2="190" y2="652" class="life"/>
+<rect x="510" y="20" width="240" height="54" rx="4" class="head"/>
+<text x="630" y="43" font-size="17" text-anchor="middle" font-weight="bold" class="ink">guest kernel</text>
+<text x="630" y="63" font-size="13" text-anchor="middle" font-weight="normal" class="ink2">vsock-bpf kthread</text>
+<line x1="630" y1="74" x2="630" y2="652" class="life"/>
+<text x="410.0" y="52" font-size="13" text-anchor="middle" font-weight="normal" class="ink2">vsock, port 191</text>
+<line x1="630" y1="112" x2="190" y2="112" class="req" marker-end="url(#ra)"/>
+<text x="410.0" y="104" font-size="14" text-anchor="middle" font-weight="normal" class="ink">connect(2, 191)</text>
+<line x1="190" y1="156" x2="630" y2="156" class="req" marker-end="url(#ra)"/>
+<text x="410.0" y="148" font-size="14" text-anchor="middle" font-weight="normal" class="ink">BPF_MAP_CREATE, RINGBUF 64 KiB</text>
+<line x1="630" y1="190" x2="190" y2="190" class="reply" marker-end="url(#ha)"/>
+<text x="410.0" y="182" font-size="14" text-anchor="middle" font-weight="normal" class="ink2">map_fd</text>
+<line x1="190" y1="234" x2="630" y2="234" class="req" marker-end="url(#ra)"/>
+<text x="410.0" y="226" font-size="14" text-anchor="middle" font-weight="normal" class="ink">OP_RINGBUF map_fd</text>
+<text x="642" y="255" font-size="13" text-anchor="start" font-weight="normal" class="ink2">bpf_map_get_pages()</text>
+<line x1="630" y1="272" x2="190" y2="272" class="reply" marker-end="url(#ha)"/>
+<text x="410.0" y="264" font-size="14" text-anchor="middle" font-weight="normal" class="ink2">18 page addresses</text>
+<line x1="190" y1="316" x2="630" y2="316" class="req" marker-end="url(#ra)"/>
+<text x="410.0" y="308" font-size="14" text-anchor="middle" font-weight="normal" class="ink">BPF_PROG_LOAD, insns + &quot;GPL&quot;</text>
+<line x1="630" y1="350" x2="190" y2="350" class="reply" marker-end="url(#ha)"/>
+<text x="410.0" y="342" font-size="14" text-anchor="middle" font-weight="normal" class="ink2">prog_fd</text>
+<line x1="190" y1="394" x2="630" y2="394" class="req" marker-end="url(#ra)"/>
+<text x="410.0" y="386" font-size="14" text-anchor="middle" font-weight="normal" class="ink">BPF_RAW_TRACEPOINT_OPEN prog_fd</text>
+<line x1="630" y1="428" x2="190" y2="428" class="reply" marker-end="url(#ha)"/>
+<text x="410.0" y="420" font-size="14" text-anchor="middle" font-weight="normal" class="ink2">link_fd</text>
+<rect x="20" y="458" width="780" height="118" rx="6" class="band"/>
+<text x="410.0" y="478" font-size="14" text-anchor="middle" font-weight="bold" class="ink">events: no messages, no exits</text>
+<rect x="535" y="498" width="190" height="56" rx="4" class="rb"/>
+<text x="630" y="521" font-size="14" text-anchor="middle" font-weight="normal" class="ink">ring buffer pages</text>
+<text x="630" y="540" font-size="12" text-anchor="middle" font-weight="normal" class="ink2">exec -&gt; program runs</text>
+<path d="M190,526 L531,526" class="mem" marker-end="url(#ma)"/>
+<text x="362.5" y="516" font-size="13" text-anchor="middle" font-weight="normal" class="ink3">reads records, writes</text>
+<text x="362.5" y="548" font-size="13" text-anchor="middle" font-weight="normal" class="ink3">consumer_pos, in guest memory</text>
+<line x1="190" y1="610" x2="630" y2="610" class="req" marker-end="url(#ra)"/>
+<text x="410.0" y="602" font-size="14" text-anchor="middle" font-weight="normal" class="ink">OP_CLOSE link_fd</text>
+<text x="642" y="631" font-size="13" text-anchor="start" font-weight="normal" class="ink2">detached</text>
+<line x1="630" y1="644" x2="190" y2="644" class="reply" marker-end="url(#ha)"/>
+<text x="410.0" y="636" font-size="14" text-anchor="middle" font-weight="normal" class="ink2">0</text>
+</svg>
